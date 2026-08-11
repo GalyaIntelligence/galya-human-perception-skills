@@ -2,7 +2,7 @@
 name: galya-rest-api
 description: >-
   Call Galya REST API directly without SDK — curl examples, headers, endpoints
-  for index, search, rerank, ask, explain, entities. Use when integrating from
+  for index, search, rerank, score, ask, explain, entities. Use when integrating from
   Python, Go, Ruby, or any language without @galya/agents.
 ---
 
@@ -86,6 +86,25 @@ curl -X POST "https://api.galya.io/v1/rerank?relative_to_entity_id=user_abc&in_t
   }'
 ```
 
+## Score
+
+Score **one** candidate against a user's taste. Returns `{ "entity_id", "score" }` with `score` in `[0, 1]`. Prefer this for numeric thresholds; use `/rerank` to order many candidates.
+
+```bash
+curl -X POST "https://api.galya.io/v1/score?relative_to_entity_id=user_abc&in_terms_of_entity_type=content" \
+  -H "X-API-Key: $GALYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "content": {
+      "url": "https://example.com/a",
+      "type": "text",
+      "content": "Coastal loft with warm wood and linen."
+    }
+  }'
+```
+
+A score of `0` is a valid low-affinity signal (candidate not in the anchor's clusters), not an error.
+
 ## Ask
 
 ```bash
@@ -137,6 +156,7 @@ curl "https://api.galya.io/v1/clusters?entity_type=content" \
 | `/v1/entity` | POST/GET/DELETE | Entity CRUD |
 | `/v1/search` | POST | Taste-relative search |
 | `/v1/rerank` | POST | Rerank candidates |
+| `/v1/score` | POST | Score one candidate (`{ entity_id, score }`) |
 | `/v1/ask` | POST | Personalized Q&A |
 | `/v1/explain` | POST | Taste explanation |
 | `/v1/clusters` | GET | List clusters |
@@ -150,3 +170,4 @@ Prefer `@galya/agents` for typed client and agent tools — [galya-agents-tools]
 
 - [galya-authentication](../galya-authentication/SKILL.md)
 - [galya-content-indexing](../galya-content-indexing/SKILL.md)
+- [galya-personalized-rerank](../galya-personalized-rerank/SKILL.md)

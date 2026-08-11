@@ -2,8 +2,9 @@
 name: galya-agent-taste-loop
 description: >-
   Build an LLM agent with Galya taste tools — provision workspace, index catalog,
-  wire OpenAI or Anthropic with galya_search, galya_ask, galya_explain. Use when
-  creating taste-aware AI agents with function calling and perception-grounded answers.
+  wire OpenAI or Anthropic with galya_search, galya_rerank, galya_score, galya_ask,
+  galya_explain. Use when creating taste-aware AI agents with function calling and
+  perception-grounded answers.
 ---
 
 # Galya Agent Taste Loop
@@ -16,8 +17,8 @@ End-to-end LLM agent connected to Galya's taste graph via `galya_*` tools.
 Admin (optional) → workspace + API key
   → index catalog (galya_index_content_batch)
   → user entity (galya_create_entity)
-  → LLM with galya_search / galya_ask / galya_explain
-  → grounded, taste-relative answers
+    → LLM with galya_search / galya_rerank / galya_score / galya_ask / galya_explain
+    → grounded, taste-relative answers
 ```
 
 ## Environment

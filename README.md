@@ -46,16 +46,16 @@ Skills describe **integration and access only**. They do not document internal s
 | [galya-capture-signals](skills/galya-capture-signals/) | Instrument feeds and connect signals to taste profiles |
 | [galya-user-entities](skills/galya-user-entities/) | Create users, brands, and custom entity types |
 | [galya-personalized-search](skills/galya-personalized-search/) | Taste-relative catalog search |
-| [galya-personalized-rerank](skills/galya-personalized-rerank/) | Rerank a fixed candidate list by taste |
+| [galya-personalized-rerank](skills/galya-personalized-rerank/) | Rerank a fixed candidate list by taste, or score one candidate (`POST /v1/score`) |
 | [galya-ai-recommendations](skills/galya-ai-recommendations/) | Recommendation flows with search, rerank, and clusters |
 | [galya-explain-ask](skills/galya-explain-ask/) | Natural-language explain and ask for agents |
-| [galya-agents-tools](skills/galya-agents-tools/) | `galya_*` LLM tools via `@galya/agents` |
+| [galya-agents-tools](skills/galya-agents-tools/) | `galya_*` LLM tools via `@galya/agents` (includes `galya_score`) |
 | [galya-agent-taste-loop](skills/galya-agent-taste-loop/) | End-to-end LLM agent with taste tools |
 | [galya-full-stack-taste-loop](skills/galya-full-stack-taste-loop/) | Browser SDK + backend search/rerank |
 | [galya-admin-provisioning](skills/galya-admin-provisioning/) | Multi-tenant workspace creation |
 | [galya-clusters](skills/galya-clusters/) | Taste segments and cluster affinities |
 | [galya-spa-integration](skills/galya-spa-integration/) | React, Vue, and SPA lifecycle patterns |
-| [galya-rest-api](skills/galya-rest-api/) | Direct HTTP/curl without TypeScript SDK |
+| [galya-rest-api](skills/galya-rest-api/) | Direct HTTP/curl without TypeScript SDK (search, rerank, score, ask, explain) |
 | [galya-schema-types](skills/galya-schema-types/) | Event and signal type reference |
 
 ## Installing skills

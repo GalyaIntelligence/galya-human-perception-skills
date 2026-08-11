@@ -1,9 +1,9 @@
 ---
 name: galya-personalized-rerank
 description: >-
-  Rerank candidate lists by user taste with Galya POST /v1/rerank — score fixed
-  shortlists relative to entity history. Use when reordering DB results, search
-  engine hits, or feed candidates conditioned on user perception and taste.
+  Rerank candidate lists by user taste with Galya POST /v1/rerank, or score one
+  candidate with POST /v1/score. Use when reordering DB results, search engine hits,
+  feed candidates, or threshold loops conditioned on user perception and taste.
 ---
 
 # Galya Personalized Rerank
@@ -16,6 +16,7 @@ Score a fixed candidate list by taste affinity — does not query the full catal
 |----------|-----|
 | Candidates from your database | `rerank` |
 | Candidates from another search engine | `rerank` |
+| One candidate + numeric threshold | `score` (`POST /v1/score`) |
 | Open-ended catalog discovery | `search` — [galya-personalized-search](../galya-personalized-search/SKILL.md) |
 | Feed with pre-filtered items | `rerank` |
 
@@ -44,6 +45,37 @@ console.log(results.map((r) => r.id));
 ```
 
 Only the supplied candidates are scored and returned reordered.
+
+## Score one candidate
+
+When you need a numeric affinity in `[0, 1]` (threshold loops), use `POST /v1/score` instead of rerank:
+
+```ts
+const { entity_id, score } = await api.score(
+  { relativeToEntityId: userEntityId, inTermsOfEntityType: "content" },
+  {
+    content: {
+      url: "https://example.com/listing/coastal-01",
+      type: "text",
+      content: "Coastal loft with warm wood.",
+    },
+  },
+);
+
+if (score >= 0.7) {
+  // accept candidate
+}
+```
+
+Or via the agent tool:
+
+```ts
+await executeGalyaAgentTool(api, "galya_score", {
+  relative_to_entity_id: userEntityId,
+  in_terms_of_entity_type: "content",
+  content: { url: "https://example.com/item/1", type: "text" },
+});
+```
 
 ## Prerequisites
 

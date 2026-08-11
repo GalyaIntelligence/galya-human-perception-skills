@@ -1,8 +1,8 @@
 ---
 name: galya-agents-tools
 description: >-
-  Wire LLM agents to Galya taste tools — galya_search, galya_rerank, galya_ask,
-  galya_explain, openAiFunctionTools, executeGalyaAgentTool. Use when giving
+  Wire LLM agents to Galya taste tools — galya_search, galya_rerank, galya_score,
+  galya_ask, galya_explain, openAiFunctionTools, executeGalyaAgentTool. Use when giving
   OpenAI, Anthropic, or other agents taste-aware function calling via @galya/agents.
 ---
 
@@ -55,6 +55,7 @@ const result = await executeGalyaAgentTool(api, "galya_search", {
 | `galya_index_content_batch` | `POST /v1/index/batch` |
 | `galya_search` | `POST /v1/search` |
 | `galya_rerank` | `POST /v1/rerank` |
+| `galya_score` | `POST /v1/score` |
 | `galya_ask` | `POST /v1/ask` |
 | `galya_explain` | `POST /v1/explain` |
 | `galya_create_entity` | `POST /v1/entity` |
@@ -68,11 +69,28 @@ const result = await executeGalyaAgentTool(api, "galya_search", {
 
 ## Required arguments (search-style)
 
-For `galya_search`, `galya_rerank`, `galya_ask`, `galya_explain`:
+For `galya_search`, `galya_rerank`, `galya_score`, `galya_ask`, `galya_explain`:
 
 - `relative_to_entity_id` (string)
 - `in_terms_of_entity_type` (`content`, `user`, `brand`, …)
-- `query` (string) — not used on rerank; use `candidates` instead
+- `query` (string) — not used on rerank/score; use `candidates` (rerank) or `content` (score)
+
+## Score one candidate
+
+```ts
+const scored = await executeGalyaAgentTool(api, "galya_score", {
+  relative_to_entity_id: "user_abc123",
+  in_terms_of_entity_type: "content",
+  content: {
+    url: "https://example.com/item/1",
+    type: "text",
+    content: "Coastal loft with warm wood.",
+  },
+});
+// { entity_id, score } with score in [0, 1]
+```
+
+Prefer `galya_score` for numeric thresholds; prefer `galya_rerank` to order many candidates.
 
 ## LLM integration loop
 
