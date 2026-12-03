@@ -1,8 +1,8 @@
 # galya-human-perception-skills
 
-Public agent skills for building applications and AI systems on [Galya](https://galya.io) — taste intelligence grounded in **human perception**.
+Public agent skills for integrating Galya, B2B taste infrastructure for ecommerce. Our model, GRWM-JEPA-1, predicts what each customer will buy next from their first session.
 
-Galya helps applications index content, capture how people actually engage with it, and retrieve or rerank results conditioned on each user's history and taste profile. Rankings and explanations reflect real engagement signals and catalog structure, not generic text similarity alone.
+Galya indexes a retailer's catalog, captures how shoppers engage with it, and returns search results, reranked candidates, audience types, and predictions conditioned on each shopper's taste. Rankings reflect real engagement signals and product attributes, not text similarity alone, and work from the first session without cookies, logins, or purchase history.
 
 ## What these skills teach
 
